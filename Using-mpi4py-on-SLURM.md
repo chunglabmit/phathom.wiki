@@ -65,7 +65,7 @@ mpirun python hello_mpi.py
 
 # Submitting the job
 
-```shell
+```
 (my_root) [user@cluster mpi4py]$ sbatch hello_world.slurm
 (my_root) [user@cluster mpi4py]$ cat slurm-275321.out 
 Hello! I'm rank 0 running on node node-045.local from 4 running in total.
