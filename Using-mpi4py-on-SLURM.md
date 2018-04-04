@@ -17,11 +17,20 @@ beta-anaconda-4.2.0  beta-julia-0.5.0     cuda-8.0             mpich-x86_64     
 
 We'll be using the `beta-anaconda3-4.2.0` module for python 3. An analogous procedure may also work for python 2 Anaconda, but I haven't tried. If you don't see any Anaconda modules, first check that you are on the login node. If you are, then contact your system administrators.
 
+We need to have installation privileges, so we need to clone the root conda environment into our own copy called `my_root`.
+
+```shell
+[user@cluster ~]$ module load beta-anaconda3-4.2.0
+[user@cluster ~]$ conda create --name my_root --clone root
+[user@cluster ~]$ source activate my_root
+(my_root) [user@cluster ~]$ conda install mpi4py
+```
+
 # Writing a hello_mpi.py script
 
 ```shell
-[user@cluster ~]$ mkdir mpi4py
-[user@cluster ~]$ cd mpi4py
+(my_root) [user@cluster ~]$ mkdir mpi4py
+(my_root) [user@cluster ~]$ cd mpi4py
 ```
 
 Within `~/mpi4py`, create the following `hello_mpi.py` script
@@ -57,8 +66,8 @@ mpirun python hello_mpi.py
 # Submitting the job
 
 ```shell
-[user@cluster mpi4py]$ sbatch hello_world.slurm
-[user@cluster mpi4py]$ cat slurm-275321.out 
+(my_root) [user@cluster mpi4py]$ sbatch hello_world.slurm
+(my_root) [user@cluster mpi4py]$ cat slurm-275321.out 
 Hello! I'm rank 0 running on node node-045.local from 4 running in total.
 Hello! I'm rank 1 running on node node-045.local from 4 running in total.
 Hello! I'm rank 2 running on node node-045.local from 4 running in total.
